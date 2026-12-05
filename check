@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+export PYTHONDONTWRITEBYTECODE=1
+python3 -B -m unittest discover -s tests -v
+for format in openvex csaf-vex; do
+  for mode in default schema json; do
+    args=()
+    if [[ "$mode" == schema ]]; then args=(--strictness schema); fi
+    if [[ "$mode" == json ]]; then args=(--json); fi
+    python3 -B -m vex_statement_check "${args[@]}" "samples/${format}-clean.json" > /dev/null
+    result=0
+    python3 -B -m vex_statement_check "${args[@]}" "samples/${format}-bad.json" > /dev/null || result=$?
+    [[ "$result" == 1 ]]
+  done
+done
+if find . -type d -name __pycache__ -print -quit | grep -q .; then
+  exit 1
+fi
