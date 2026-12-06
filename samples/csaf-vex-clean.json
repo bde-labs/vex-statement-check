@@ -1,0 +1,58 @@
+{
+  "document": {
+    "category": "csaf_vex",
+    "csaf_version": "2.0",
+    "publisher": {
+      "category": "vendor",
+      "name": "Example Security Team",
+      "namespace": "https://example.invalid"
+    },
+    "title": "Example Synthetic CSAF VEX Advisory (Clean)",
+    "tracking": {
+      "current_release_date": "2024-01-01T00:00:00Z",
+      "id": "EXAMPLE-VEX-2024-0001",
+      "initial_release_date": "2024-01-01T00:00:00Z",
+      "revision_history": [
+        {
+          "date": "2024-01-01T00:00:00Z",
+          "number": "1",
+          "summary": "Initial VEX release."
+        }
+      ],
+      "status": "final",
+      "version": "1"
+    }
+  },
+  "product_tree": {
+    "full_product_names": [
+      {
+        "name": "Example Product A",
+        "product_id": "CSAFPID-9080700"
+      }
+    ]
+  },
+  "vulnerabilities": [
+    {
+      "cve": "CVE-0000-0001",
+      "flags": [
+        {
+          "label": "component_not_present",
+          "product_ids": [
+            "CSAFPID-9080700"
+          ]
+        }
+      ],
+      "notes": [
+        {
+          "category": "description",
+          "text": "Example synthetic vulnerability description."
+        }
+      ],
+      "product_status": {
+        "known_not_affected": [
+          "CSAFPID-9080700"
+        ]
+      }
+    }
+  ]
+}
